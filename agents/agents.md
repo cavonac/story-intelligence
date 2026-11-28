@@ -9,7 +9,6 @@ Special tasks for certain situations may occur.
 - [`setup.md`](../tasks/setup.md) - one time setup tasks
 - [`migration.md`](../tasks/migration.md) - migration tasks when extracting from an existing Karpathy-style knowledge base
 
-
 ## Shared rules
 
 - Never modify source documents.
