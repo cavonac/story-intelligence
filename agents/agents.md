@@ -20,9 +20,17 @@ Special tasks for certain situations may occur.
 
 ## Agent catalog
 
-### Ingestion Agent
+### Aesthetics Agent
 
-Instructions: [Ingestion Agent](./ingestion.md)
+Instructions: [Aesthetics Agent](./aesthete.md)
+
+- **Input:** Images
+- **Output:** Story fragments
+- **Owns:** Detecting and recording narrative boundaries
+
+### Scribe Agent
+
+Instructions: [Scribe Agent](./scribe.md)
 
 - **Input:** Raw documents
 - **Output:** Story fragments
