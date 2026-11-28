@@ -22,7 +22,7 @@ Special tasks for certain situations may occur.
 
 ### Aesthetics Agent
 
-Instructions: [Aesthetics Agent](./aesthete.md)
+Instructions: [Aesthetics Agent](./aesthetics.md)
 
 - **Input:** Images
 - **Output:** Story fragments
