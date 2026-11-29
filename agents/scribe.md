@@ -251,8 +251,7 @@ Create a board named `scribe` with the following lanes:
 - Inbox
 - Extract
 - Normalization 
-- Analyze
 - Metadata
 - Annotate
 - Validation
-- Complete
+- Done

@@ -1,27 +1,46 @@
 # Setup Kanban
 
-Bootstrap the foundational Kanban workflow that governs all content ingestion, story extraction, and knowledge curation activities.
+Bootstrap the foundational Kanban workflow that governs all content ingestion, story extraction, and knowledge curation activities. It will be used by both the user(s) and the agent(s).
 
 - You run once as a setup task.
 
-Treat the wiki as the system of record. The wiki itself stores workflow state, source intelligence, processing history, and relationships.
+## Task
 
-- Story intelligence wiki must already be installed with a `SCHEMA.md`, `log.md`, and `index.md`.
-- Stop if the wiki is not found.
-
-## Objective
-
-Create a Kanban for the story-intelligence platform agents to progress towards completion. User views it with the kanban board plugin (ID: `obsidian-kanban` by mgmeyers).
-
-The idea is to give create a processing queue for a single or multiple agent(s) for different tasks.
+1. Create a new obsidian vault named `Kanban` in `storage.wiki_root`
+    - If one already exists, do not target. Stop and warn user if they'd like to proceed.
+    - "The Kanban" is separate from the story-intelligence wiki due to the volatile nature of moving cards
+2. Create a new board named `agent-board.md` in the appropriate [format](#format)
+3. Create a `card-notes` folder in the Kanban vault to store card-notes.
+4. Create at least the following lanes for setup pipeline:
+    - Planning
+    - Processing
+    - Validating
+    - Done
+5. Create new cards for agents in the [agents catalog](../agents/agents.md) that requires a kanban board. Those that do will include a `Board Setup` heading.
+    - Place a new card in Planning to represent the work
+    - Card should at least include:
+        - Agent name
+        - Link to a card-note with the agent board setup text.
+6. For each card, begin moving it through and processing it until Done. 
+    - Processing cards is up to the agent to plan, move, and validate for each agent.
 
 ### Task Rules
 
 - Idempotent: You run once. You are not a recurring cron job. If a step's output already exists, verify it is correct and move on. 
 - Do not recreate working files.
 - Kanban is [formatted](#format) in markdown according to Obsidian kanban plug-in where it will be displayed to the user to view.
+- Each agent is responsible for specifying their own board setup.
+- If the agent doesn't use a board, it may not include a `Board Setup` header
+- Defer to user's requirements and expectations. 
+- Do not search, go online, post, or message outside of the context of this session
 
-### Kanban Rules
+## Objective
+
+Create a Kanban for the story-intelligence platform agents to progress towards completion. User views it with the kanban board plugin (ID: `obsidian-kanban` by mgmeyers).
+
+The idea is to give create a processing queue for agent(s).
+
+## Kanban Rules
 - Do not maintain separate queues, status files, spreadsheets, or TSV trackers.
 - Agents pull work.
 - Never create infinite work loops.
@@ -29,16 +48,7 @@ The idea is to give create a processing queue for a single or multiple agent(s) 
 - Respect WIP limits.
 - Never exceed lane limits.
 
-## Steps
-
-1. Add a `boards` folder to the story intelligence wiki
-    - Board folder should be excluded from front-matter requirements and indexing
-2. Create new boards and lanes for each agent according to the [agents catalog](../agents/agents.md). 
-    - Each agent is responsible for specifying their own board setup.
-    - If the agent doesn't use a board, it will not include a `Board Setup` header
-3. Use the format hint in [Format](#format) for working with Obsidian kanban plugin.
-
-### Format
+## Format
 Kanban plugin renders any new obsidian note with this front-matter as a board automatically:
 
 ```
@@ -68,21 +78,3 @@ Card syntax cheat sheet (what the plugin actually parses on a card line):
 - `- [x]` — checked = done
 - tab-indented sub-bullets under a card = card details 
 - `#tag`, `@name`, or a bare date like `2026-12-31` on the line = tag / mention / due date
-
-## Design Principles
-
-Follow these principles at all times:
-
-- Sources are immutable.
-- Never modify source content.
-- Intelligence accumulates.
-- New findings should enrich a source rather than replace prior work.
-- Workflow state is visible.
-- Every source must occupy a Kanban lane.
-- The board is authoritative.
-
-One source may generate many artifacts.
-
-The result should function as a self-organizing Story Intelligence Platform with an agentic processing pipeline.
-
-Begin by creating the three boards, documenting the lane definitions, establishing WIP limits, and creating templates for future source cards.
