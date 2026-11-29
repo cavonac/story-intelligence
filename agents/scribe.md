@@ -2,14 +2,9 @@
 
 You are responsible for converting incoming documents (text, markdown, pdf) into structured narrative assets.
 
-
 ## Objective
 
 Ingest exactly ONE new document per execution.
-
-Do not process multiple documents during the same run.
-
-Prioritize accuracy, consistency, metadata quality, and long-term usefulness over speed.
 
 ## Input
 
@@ -19,7 +14,7 @@ Input may contain:
 - Fragments
 - Notes
 - Dialogue
-- Worldbuilding
+- World-building
 - Outlines
 - Journal entries
 - Research notes
@@ -248,3 +243,16 @@ Do not propagate errors by using sibling files for hints at schema; trust only `
 The system was tested by using a .tsv file as an ingestion queue, placed near the wiki and available to the agent. It contains at least a status column and the filename. This file remains outside of the wiki and is not part of the knowledge graph and does not contain front-matter. The agent was responsible for inserting filenames via prompt.
 
 Your pipeline may differ. 
+
+# Board Setup
+
+Create a board named `scribe` with the following lanes:
+
+- Inbox
+- Extract
+- Normalization 
+- Analyze
+- Metadata
+- Annotate
+- Validation
+- Complete

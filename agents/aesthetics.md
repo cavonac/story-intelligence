@@ -62,3 +62,7 @@ Processes images for inclusion in the story intelligence wiki.
 4. Produce markdown suitable for appending to the image note.
     - Focus on connections rather than description.
     - Output markdown only.
+
+# Board Setup
+
+Do not create a board for this agent.
