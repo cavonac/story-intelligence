@@ -7,8 +7,8 @@ Bootstrap the foundational Kanban workflow that governs all content ingestion, s
 ## Task
 
 1. Create a new obsidian vault named `Kanban` in `storage.wiki_root`
-    - If one already exists, do not target. Stop and warn user if they'd like to proceed.
-    - "The Kanban" is separate from the story-intelligence wiki due to the volatile nature of moving cards
+    - If the setup.yaml `preferences.existing_kanban_folder` is set, use this as the root
+    - If folder already exists but the preference is unset, do not target. Stop and warn user if they'd like to proceed.
 2. Create a new board named `agent-board.md` in the appropriate [format](#format)
 3. Create a `card-notes` folder in the Kanban vault to store card-notes.
 4. Create at least the following lanes for setup pipeline:
@@ -16,8 +16,8 @@ Bootstrap the foundational Kanban workflow that governs all content ingestion, s
     - Processing
     - Validating
     - Done
-5. Create new cards for agents in the [agents catalog](../agents/agents.md) that requires a kanban board. Those that do will include a `Board Setup` heading.
-    - Place a new card in Planning to represent the work
+5. Create new cards for agents in the [agents catalog](../agents/agents.md) that requires a kanban board. Those that do will include a `Board Setup` heading in its agent manifest.
+    - Place a new card in Planning to represent the work need for the agent
     - Card should at least include:
         - Agent name
         - Link to a card-note with the agent board setup text.
@@ -26,6 +26,7 @@ Bootstrap the foundational Kanban workflow that governs all content ingestion, s
 
 ### Task Rules
 
+- Kanban is separate from the story-intelligence wiki due to the volatile nature of moving cards
 - Idempotent: You run once. You are not a recurring cron job. If a step's output already exists, verify it is correct and move on. 
 - Do not recreate working files.
 - Kanban is [formatted](#format) in markdown according to Obsidian kanban plug-in where it will be displayed to the user to view.

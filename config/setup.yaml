@@ -13,4 +13,6 @@ storage:
 
 # Uncomment any features for your setup
 preferences:
-  setup_kanban: "true" # agent kanbans
+  setup_kanban: "true"
+  # Uncomment and specify your existing kanban folder to use your own
+  # existing_kanban_folder: "Kanban"
