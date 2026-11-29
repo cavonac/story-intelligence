@@ -74,7 +74,7 @@ kanban-plugin: board
 
 Card syntax cheat sheet (what the plugin actually parses on a card line):
 - `[ ] Card name` — basic card
-- `[ ] [[Note Name]]` — card linked to a note (your card-notes/ pattern)
+- `[ ] [[Note Name]]` — card linked to a note
 - `[ ] > "some text"` — inline text card for longer text that shouldn't be a note
 - `- [x]` — checked = done
 - tab-indented sub-bullets under a card = card details 
