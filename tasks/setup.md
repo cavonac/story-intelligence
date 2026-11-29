@@ -41,8 +41,8 @@ User should set the environment variable ```STORY_INTELLIGENCE_ROOT``` to their 
 1. Check user has set environment variable ```STORY_INTELLIGENCE_ROOT``` to their desired path to install and the folder is empty.
 2. Read config/setup.yaml. Confirm it parses.
 3. Check each configured path and report exists or missing (expand the environment variable in the YAML to create combined folder paths):
-   - storage.wiki_root
-4. Load llm.default_model. If it does not load, stop and report. Do not silently fallback.
+   - `storage.wiki_root`
+4. Verify you are llm.default_model. If you are not, stop and report. Do not silently fallback.
 
 ## Step 3: Build the wiki
 
@@ -62,7 +62,9 @@ If the wiki already exists at wiki_root (`SCHEMA.md` and `index.md` present), do
 
 ## Step 5: Initialize the kanban
 
+If the setup.yaml `preferences.setup_kanban` is set to "true", then:
 
+- Follow the instructions in [setup-kanban.md](./setup-kanban.md) to setup agent kanban boards.
 
 ## Step 6: Report
 

@@ -10,3 +10,7 @@ llm:
 # Set STORY_INTELLIGENCE_ROOT environment variable prior to running setup
 storage:
   wiki_root: "${STORY_INTELLIGENCE_ROOT}"
+
+# Uncomment any features for your setup
+preferences:
+  setup_kanban: "true" # agent kanbans
